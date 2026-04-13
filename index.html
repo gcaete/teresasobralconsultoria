@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teresa Sobral Consultoria - Imóveis Zona Sul RJ</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            line-height: 1.6; 
+            color: #2d3748; 
+            overflow-x: hidden;
+        }
+        
+        /* LOGO CSS ANIMADO */
+        .logo-svg {
+            width: 180px; height: 60px; cursor: pointer;
+            filter: drop-shadow(0 4px 12px rgba(30, 58, 138, 0.3));
+        }
+        .ts-circle { fill: none; stroke: #1e3c72; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+        .ts-key { fill: #ffd700; stroke: #1e3c72; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+        .ts-glow { filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.4)); }
+        .logo-text { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; fill: #1e3c72; }
+        .logo-subtitle { font-size: 11px; font-weight: 400; fill: #667eea; letter-spacing: 2px; }
+
+        /* Header */
+        header { 
+            background: rgba(255,255,255,0.95); 
+            backdrop-filter: blur(20px); 
+            color: #1e3c72; 
+            padding: 1rem 0; 
+            position: fixed; 
+            width: 100%; 
+            top: 0; 
+            z-index: 1000; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        nav { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 2rem; }
+        .logo-container { display: flex; align-items: center; gap: 12px; }
+        .logo-name { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; background: linear-gradient(135deg, #1e3c72, #2a5298); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links { display: flex; list-style: none; gap: 2.5rem; }
+        .nav-links a { color: #4a5568; text-decoration: none; font-weight: 500; position: relative; transition: all 0.3s; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: linear-gradient(135deg, #1e3c72, #ffd700); transition: width 0.3s; }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: #1e3c72; }
+        .cta-button { 
+            background: linear-gradient(135deg, #ffd700, #ffed4a); 
+            color: #1e3c72; 
+            padding: 12px 28px; 
+            border-radius: 50px; 
+            text-decoration: none; 
+            font-weight: 600; 
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+            transition: all 0.3s;
+        }
+        .cta-button:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(255, 215, 0, 0.6); }
+
+        /* Hero */
+        .hero { 
+            background: linear-gradient(rgba(30, 58, 138, 0.75), rgba(42, 82, 152, 0.6)), 
+                        url('https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover; 
+            height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            text-align: center; 
+            color: white; 
+            margin-top: 80px;
+            position: relative;
+        }
+        .hero-content h1 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 4.5rem; 
+            margin-bottom: 1.5rem; 
+            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        .hero-content .subtitle { 
+            font-size: 1.4rem; 
+            margin-bottom: 2.5rem; 
+            max-width: 700px; 
+            opacity: 0.95;
+        }
+
+        /* Container */
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
+        section { padding: 6rem 0; }
+        h2 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 3.2rem; 
+            text-align: center; 
+            margin-bottom: 4rem; 
+            background: linear-gradient(135deg, #1e3c72, #2a5298); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Properties */
+        .properties-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); 
+            gap: 2.5rem; 
+        }
+        .property-card { 
+            background: white; 
+            border-radius: 24px; 
+            overflow: hidden; 
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1); 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            position: relative;
+        }
+        .property-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; 
+            background: linear-gradient(90deg, #ffd700, #ffed4a, #ffd700);
+        }
+        .property-card:hover { 
+            transform: translateY(-15px) scale(1.02); 
+            box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+        }
+        .property-card img { 
+            width: 100%; 
+            height: 280px; 
+            object-fit: cover; 
+            transition: transform 0.4s;
+        }
+        .property-card:hover img { transform: scale(1.05); }
+        .property-info { padding: 2rem; }
+        .price { 
+            font-size: 2rem; 
+            font-weight: 700; 
+            background: linear-gradient(135deg, #1e3c72, #2a5298); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.8rem; 
+        }
+        .location { 
+            color: #667eea; 
+            font-size: 1.1rem; 
+            font-weight: 600;
+            margin-bottom: 1rem; 
+            display: flex; 
+            align-items: center; 
+            gap: 0.5rem;
+        }
+
+        /* About */
+        .about { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); }
+        .about-content { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 5rem; 
+            align-items: center; 
+        }
+        .about-image { 
+            position: relative; 
+            border-radius: 24px; 
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+        }
+        .about-image img { width: 100%; height: 500px; object-fit: cover; }
+
+        /* Contact */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+        .contact-form input, .contact-form textarea { 
+            width: 100%; 
+            padding: 1.2rem; 
+            border: 2px solid #e2e8f0; 
+            border-radius: 16px; 
+            font-size: 1rem; 
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        .contact-form input:focus, .contact-form textarea:focus { 
+            outline: none; 
+            border-color: #1e3c72; 
+            box-shadow: 0 0 0 4px rgba(30, 60, 114, 0.1);
+        }
+        .contact-form button { 
+            background: linear-gradient(135deg, #1e3c72, #2a5298); 
+            color: white; 
+            padding: 1.2rem; 
+            border: none; 
+            border-radius: 16px; 
+            font-size: 1.1rem; 
+            font-weight: 600; 
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .contact-form button:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(30, 60, 114, 0.4); }
+
+        /* Footer */
+        footer { 
+            background: linear-gradient(135deg, #1e3c72, #2a5298); 
+            color: white; 
+            text-align: center; 
+            padding: 3rem 2rem 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 3rem; }
+            .about-content, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+            h2 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo-container">
+                <!-- LOGO SVG ANIMADO TS -->
+                <svg class="logo-svg" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Círculo elegante -->
+                    <circle class="ts-circle" cx="35" cy="30" r="22" stroke-dasharray="138" stroke-dashoffset="138">
+                        <animate attributeName="stroke-dashoffset" from="138" to="0" dur="2s" fill="freeze"/>
+                    </circle>
+                    <!-- Chave estilizada TS -->
+                    <path class="ts-key ts-glow" d="M 25 18 L 25 42 L 35 42 L 35 38 L 45 38 L 45 42 L 55 42 L 55 38 L 55 30 L 45 30 L 45 26 L 55 26 L 55 22 L 45 22 L 45 18 Z M 35 26 L 35 34 L 30 34 L 30 30 L 25 30 L 25 26 Z"/>
+                    <!-- Texto -->
+                    <text class="logo-text" x="75" y="38" font-family="'Playfair Display', serif" font-weight="700" font-size="28">sobral</text>
+                    <text class="logo-subtitle" x="75" y="52">consultoria</text>
+                </svg>
+                <div class="logo-name">Teresa Sobral</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#properties">Imóveis</a></li>
+                <li><a href="#about">Sobre</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+            <a href="#contact" class="cta-button">WhatsApp</a>
+        </nav>
+    </header>
+
+    <!-- Hero Zona Sul RJ -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Teresa Sobral Consultoria</h1>
+            <p class="subtitle">Imóveis, terrenos e empreendimentos premium na Zona Sul do Rio de Janeiro. Ipanema, Leblon, Lagoa e Barra.</p>
+            <a href="#properties" class="cta-button" style="font-size: 1.3rem; padding: 1.2rem 3rem;">Descubra Imóveis Exclusivos</a>
+        </div>
+    </section>
+
+    <!-- Properties Zona Sul -->
+    <section id="properties" class="container">
+        <h2>Imóveis Premium Zona Sul</h2>
+        <div class="properties-grid">
+            <div class="property-card">
+                <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Cobertura Ipanema">
+                <div class="property-info">
+                    <div class="price">R$ 3.200.000</div>
+                    <div class="location">🏖️ Cobertura Garden - Ipanema</div>
+                    <p>4 suítes, 380m², vista mar panorâmica. Piscina privativa.</p>
+                </div>
+            </div>
+            <div class="property-card">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Leblon">
+                <div class="property-info">
+                    <div class="price">R$ 2.450.000</div>
+                    <div class="location">✨ Apartamento - Leblon</div>
+                    <p>3 suítes, 250m², reformado. Portaria 24h, academia.</p>
+                </div>
+            </div>
+            <div class="property-card">
+                <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Lagoa">
+                <div class="property-info">
+                    <div class="price">R$ 1.980.000</div>
+                    <div class="location">🌅 Flat Luxo - Lagoa</div>
+                    <p>2 quartos, 140m², vista lagoa. Totalmente mobiliado.</p>
+                </div>
+            </div>
+            <div class="property-card">
+                <img src="https://images.unsplash.com/photo-1602940659805-770d1b3b6f6f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Terreno Barra">
+                <div class="property-info">
+                    <div class="price">R$ 1.650.000</div>
+                    <div class="location">🏡 Terreno - Barra da Tijuca</div>
+                    <p>1.200m² em condomínio fechado. Projeto aprovado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about container">
+        <h2>Sobre Teresa Sobral</h2>
+        <div class="about-content">
+            <div>
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 2.2rem; color: #1e3c72; margin-bottom: 1.5rem;">15+ Anos de Excelência</h3>
+                <p style="font-size: 1.2rem; line-height: 1.8; color: #4a5568; margin-bottom: 2rem;">
+                    Especialista nos bairros nobres da Zona Sul carioca. Mais de 500 negociações bem-sucedidas 
+                    com total confidencialidade e atendimento personalizado.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 1.5rem;">
+                    <div style="display: flex; align-items: center; gap: 0.8rem; font-size: 1.1rem;">
+                        <div style="width: 12px; height: 12px; background: #ffd700; border-radius: 50%;"></div>
+                        <span>CRECI-RJ Ativo</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.8rem; font-size: 1.1rem;">
+                        <div style="width: 12px; height: 12px; background: #ffd700; border-radius: 50%;"></div>
+                        <span>500+ Imóveis Vendidos</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <img src
